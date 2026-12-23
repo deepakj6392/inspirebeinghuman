@@ -1,0 +1,256 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import NewsletterBand from '../components/NewsletterBand.astro';
+import { SITE } from '../site.config';
+
+const allPosts = (await getCollection('reflections')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const featuredPosts = allPosts.filter((p) => p.data.featured).slice(0, 3);
+const postsToShow = featuredPosts.length > 0 ? featuredPosts : allPosts.slice(0, 3);
+---
+
+<BaseLayout
+  description={SITE.description}
+  image="/images/banner.jpeg"
+>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow eyebrow-left">Beyond beliefs • Beyond conditioning</span>
+        <h1 class="hero-title">
+          Discover the Beauty of <span class="gradient-text">Being Human</span>
+        </h1>
+        <span class="hero-brush" aria-hidden="true"></span>
+
+        <p class="hero-subtitle">
+          Step beyond inherited stories and quiet the noise of constant striving.
+          <strong>Inspirebeinghuman</strong> is a calm space to explore the mind,
+          understand the self, and question everything with clarity. 🕊️
+        </p>
+
+        <div class="hero-pillars" aria-label="Core themes">
+          <span>Consciousness</span>
+          <span class="dot" aria-hidden="true">•</span>
+          <span>Awareness</span>
+          <span class="dot" aria-hidden="true">•</span>
+          <span>Life</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="/reflections" class="btn btn-primary">
+            Explore Reflections
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="/philosophy" class="btn btn-secondary">Our Philosophy</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-halo" aria-hidden="true"></div>
+        <div class="hero-emblem-frame">
+          <img
+            src="/images/logo.jpeg"
+            alt="Inspirebeinghuman emblem — a person silhouetted in peaceful reflection before a glowing sunrise and soaring birds"
+            width="400"
+            height="400"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <p class="hero-caption">🌱 A journey within &nbsp;•&nbsp; Think • Feel • Grow</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Lotus Divider -->
+  <div class="container">
+    <div class="sun-divider" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 10c-4 6-6 12-6 18 0 4 2.5 8 6 8s6-4 6-8c0-6-2-12-6-18Z" />
+        <path d="M24 36c-6 0-12-4-14-12 5 0 10 3 14 9" />
+        <path d="M24 36c6 0 12-4 14-12-5 0-10 3-14 9" />
+        <path d="M12 36h24" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Three Core Pillars -->
+  <section class="section" id="pillars">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Core Pillars</span>
+        <h2 class="section-title">Explore Consciousness, Awareness &amp; Life</h2>
+        <p class="section-lead">
+          Three living threads woven through every essay, question, and quiet pause on this site.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08A2.5 2.5 0 0 0 12 19.5" />
+              <path d="M12 4.5a2.5 2.5 0 0 1 4.96-.46 2.5 2.5 0 0 1 1.98 3 2.5 2.5 0 0 1 1.32 4.24 3 3 0 0 1-.34 5.58 2.5 2.5 0 0 1-2.96 3.08A2.5 2.5 0 0 1 12 19.5" />
+              <path d="M12 4.5v15" />
+            </svg>
+          </div>
+          <h3 class="pillar-title">Consciousness</h3>
+          <p class="pillar-text">
+            Look closely at the nature of thought, identity, and belief. See how conditioning
+            shapes perception—and notice the clarity waiting beneath it.
+          </p>
+          <a href="/reflections?category=Consciousness" class="btn btn-ghost" style="margin-top: 1rem;">
+            Read essays →
+          </a>
+        </article>
+
+        <article class="card reveal">
+          <div class="pillar-icon" aria-hidden="true" style="color: #fda4c8; border-color: var(--border-magenta);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5c-2 3-3 6-3 9 0 2.2 1.3 4 3 4s3-1.8 3-4c0-3-1-6-3-9Z" />
+              <path d="M12 18c-3.5 0-6.5-2-7.5-6 2.8 0 5.5 1.5 7.5 4.5" />
+              <path d="M12 18c3.5 0 6.5-2 7.5-6-2.8 0-5.5 1.5-7.5 4.5" />
+            </svg>
+          </div>
+          <h3 class="pillar-title">Awareness</h3>
+          <p class="pillar-text">
+            Cultivate quiet presence inside ordinary days. Shift from automatic reaction to
+            calm, open observation of breath, emotion, and moment.
+          </p>
+          <a href="/reflections?category=Awareness" class="btn btn-ghost" style="margin-top: 1rem;">
+            Read essays →
+          </a>
+        </article>
+
+        <article class="card reveal">
+          <div class="pillar-icon" aria-hidden="true" style="color: #86efac; border-color: rgba(52, 211, 153, 0.32);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21V10" />
+              <path d="M12 14c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z" />
+              <path d="M12 11c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z" />
+              <path d="M7 21h10" />
+            </svg>
+          </div>
+          <h3 class="pillar-title">Life &amp; Growth</h3>
+          <p class="pillar-text">
+            Embrace the fullness of being human—think honestly, feel deeply, and grow gently
+            without wearing masks or chasing perfection.
+          </p>
+          <a href="/reflections?category=Life" class="btn btn-ghost" style="margin-top: 1rem;">
+            Read essays →
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Banner Showcase -->
+  <section class="section" style="padding-top: 1rem;">
+    <div class="container">
+      <div class="banner-showcase reveal">
+        <img
+          src="/images/banner.jpeg"
+          alt="Inspirebeinghuman sunset banner — Think, Feel, Grow. Explore the Mind, Understand the Self, Question Everything."
+          width="1600"
+          height="640"
+          loading="lazy"
+        />
+        <div class="banner-overlay-strip">
+          <span>Explore the Mind</span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Understand the Self</span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Question Everything</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Reflections -->
+  <section class="section" id="reflections">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Recent Writings</span>
+        <h2 class="section-title">Featured Reflections</h2>
+        <p class="section-lead">
+          Slow, honest essays crafted for stillness, inquiry, and genuine self-discovery.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {postsToShow.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+
+      <div style="text-align: center; margin-top: 2.75rem;">
+        <a href="/reflections" class="btn btn-secondary">
+          View All Reflections ({allPosts.length})
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey Within (Think • Feel • Grow) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">🌱 A Journey Within</span>
+        <h2 class="section-title">Think • Feel • Grow</h2>
+        <p class="section-lead">
+          Becoming more human is not a destination to reach—it is a gentle rhythm you return to every day.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="step-number">01</div>
+          <h3 class="pillar-title">Think Clearly</h3>
+          <p class="pillar-text">
+            Examine inherited beliefs and loud assumptions. Make space for wonder, honesty,
+            and the humility to look with fresh eyes.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="step-number">02</div>
+          <h3 class="pillar-title">Feel Deeply</h3>
+          <p class="pillar-text">
+            Allow life to be felt directly instead of explained away. Meet joy, grief, love,
+            and stillness as full expressions of being alive.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="step-number">03</div>
+          <h3 class="pillar-title">Grow Gently</h3>
+          <p class="pillar-text">
+            Let insight ripen naturally into kindness, courage, and presence—moving through
+            the world lighter and more genuinely yourself.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifesto Quote -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="manifesto-box reveal">
+        <p class="manifesto-quote">
+          “Beyond beliefs, beyond conditioning, there is a quiet beauty to simply being human—awake to this breath, this sky, this life.”
+        </p>
+        <p class="manifesto-meta">Inspirebeinghuman &nbsp;•&nbsp; Becoming More Human</p>
+      </div>
+    </div>
+  </section>
+
+  <NewsletterBand />
+</BaseLayout>

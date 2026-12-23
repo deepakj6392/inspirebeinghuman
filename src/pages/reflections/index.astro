@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const posts = (await getCollection('reflections')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['All', 'Consciousness', 'Awareness', 'Life'] as const;
+---
+
+<BaseLayout
+  title="Reflections"
+  description="Read thoughtful essays on consciousness, awareness, self-inquiry, and living freely beyond beliefs and conditioning."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Journal &amp; Essays</span>
+      <h1>Quiet <span class="gradient-text">Reflections</span></h1>
+      <p>
+        Words offered slowly—to question inherited beliefs, deepen everyday awareness,
+        and rediscover the beauty of being human.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 1rem;">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter reflections by category">
+        {categories.map((cat) => (
+          <button
+            type="button"
+            class:list={['filter-btn', { active: cat === 'All' }]}
+            data-filter={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid-3" id="posts-grid">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </div>
+
+      <p id="no-posts" style="display: none; text-align: center; color: var(--text-muted); margin-top: 2rem;">
+        No reflections in this category yet. Check back soon.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('#posts-grid .post-card');
+  const noPosts = document.getElementById('no-posts');
+
+  function applyFilter(category: string) {
+    let visibleCount = 0;
+    cards.forEach((card) => {
+      const match = category === 'All' || card.dataset.category === category;
+      card.style.display = match ? '' : 'none';
+      if (match) visibleCount++;
+    });
+
+    buttons.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.filter === category);
+    });
+
+    if (noPosts) {
+      noPosts.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter ?? 'All';
+      applyFilter(filter);
+      const url = new URL(window.location.href);
+      if (filter === 'All') {
+        url.searchParams.delete('category');
+      } else {
+        url.searchParams.set('category', filter);
+      }
+      window.history.replaceState({}, '', url);
+    });
+  });
+
+  const initialCategory = new URLSearchParams(window.location.search).get('category');
+  if (initialCategory) {
+    applyFilter(initialCategory);
+  }
+</script>

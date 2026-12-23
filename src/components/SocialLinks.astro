@@ -1,0 +1,75 @@
+---
+import { SITE } from '../site.config';
+
+interface Props {
+  centered?: boolean;
+}
+
+const { centered = false } = Astro.props;
+
+const items = [
+  {
+    name: 'Instagram',
+    href: SITE.social.instagram,
+    label: `Follow ${SITE.name} on Instagram`,
+  },
+  {
+    name: 'YouTube',
+    href: SITE.social.youtube,
+    label: `Subscribe to ${SITE.name} on YouTube`,
+  },
+  {
+    name: 'X',
+    href: SITE.social.x,
+    label: `Follow ${SITE.name} on X`,
+  },
+  {
+    name: 'Email',
+    href: `mailto:${SITE.email}`,
+    label: `Email ${SITE.name}`,
+  },
+];
+---
+
+<ul class:list={['social-links', { 'social-links-centered': centered }]} aria-label="Social links">
+  {items.map((item) => {
+    const isExternal = item.href.startsWith('http');
+    return (
+      <li>
+        <a
+          href={item.href}
+          class="social-link"
+          aria-label={item.label}
+          title={item.name}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
+        >
+          {item.name === 'Instagram' && (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          )}
+          {item.name === 'YouTube' && (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+              <path d="m10 15 5-3-5-3z" />
+            </svg>
+          )}
+          {item.name === 'X' && (
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          )}
+          {item.name === 'Email' && (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          )}
+        </a>
+      </li>
+    );
+  })}
+</ul>

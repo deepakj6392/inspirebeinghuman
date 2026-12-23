@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { SITE } from '../site.config';
+---
+
+<BaseLayout
+  title="About"
+  description="Learn about Inspirebeinghuman — a quiet digital space dedicated to consciousness, awareness, life, and the inner journey."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">About</span>
+      <h1>About <span class="gradient-text">Inspirebeinghuman</span></h1>
+      <p>
+        A calm, ad-free corner of the internet created for honest reflection, self-inquiry,
+        and remembering the quiet beauty of being human. 🕊️
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 1rem;">
+    <div class="container-narrow">
+      <div class="card reveal" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; padding: clamp(2rem, 5vw, 3.25rem);">
+        <img
+          src="/images/logo.jpeg"
+          alt="Inspirebeinghuman circular emblem"
+          width="150"
+          height="150"
+          style="border-radius: 50%; border: 2px solid rgba(251, 191, 36, 0.55); box-shadow: 0 0 32px rgba(245, 158, 11, 0.25);"
+        />
+        <div>
+          <h2 class="font-serif" style="font-size: 2rem; color: var(--text-primary);">
+            🌱 A Journey Within
+          </h2>
+          <p style="margin-top: 0.9rem; color: var(--text-secondary); line-height: 1.8;">
+            <strong>Inspirebeinghuman</strong> was born from a simple feeling: most places online
+            shout for our attention, tell us what to think, and hurry us forward. We wanted to
+            build something quieter—a space where questions matter more than slogans, and where
+            exploring consciousness, awareness, and life feels grounded and deeply human.
+          </p>
+          <p style="margin-top: 1rem; color: var(--text-secondary); line-height: 1.8;">
+            Whether you arrived out of curiosity, restlessness, or a quiet longing for clarity,
+            you are welcome here—just as you are, without labels or expectations.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 0.5rem;">
+          <a href="/reflections" class="btn btn-primary">Start Reading</a>
+          <a href={`mailto:${SITE.email}`} class="btn btn-secondary">Say Hello</a>
+        </div>
+        <SocialLinks centered={true} />
+      </div>
+
+      <div class="grid-3" style="margin-top: 2rem;">
+        <div class="card reveal" style="text-align: center;">
+          <h3 class="pillar-title" style="font-size: 1.35rem;">Simple &amp; Ad-Free</h3>
+          <p class="pillar-text">Fast, distraction-free pages built to honor your reading attention.</p>
+        </div>
+        <div class="card reveal" style="text-align: center;">
+          <h3 class="pillar-title" style="font-size: 1.35rem;">Beyond Dogma</h3>
+          <p class="pillar-text">No rigid ideology—only open inquiry into lived human experience.</p>
+        </div>
+        <div class="card reveal" style="text-align: center;">
+          <h3 class="pillar-title" style="font-size: 1.35rem;">Rooted in Care</h3>
+          <p class="pillar-text">Every essay is written to encourage honesty, kindness, and peace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

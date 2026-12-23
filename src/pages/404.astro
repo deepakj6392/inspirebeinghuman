@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" description="This page could not be found." noindex={true}>
+  <section class="section" style="padding-block: clamp(5rem, 12vw, 8rem); text-align: center;">
+    <div class="container-narrow">
+      <span class="eyebrow">404</span>
+      <h1 class="section-title" style="font-size: clamp(2.8rem, 6vw, 4.2rem); margin-top: 1rem;">
+        A Quiet <span class="gradient-text">Pause</span>
+      </h1>
+      <p class="section-lead" style="margin-inline: auto;">
+        The path you were looking for isn’t here—perhaps it drifted beyond the horizon.
+        Let’s return to the beginning.
+      </p>
+      <div style="margin-top: 2.25rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+        <a href="/" class="btn btn-primary">Return Home</a>
+        <a href="/reflections" class="btn btn-secondary">Browse Reflections</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

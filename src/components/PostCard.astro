@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { estimateReadingTime, formatDate } from '../site.config';
+
+interface Props {
+  post: CollectionEntry<'reflections'>;
+}
+
+const { post } = Astro.props;
+const readingTime = estimateReadingTime(post.body ?? '');
+const badgeClass =
+  post.data.category === 'Awareness'
+    ? 'badge badge-awareness'
+    : post.data.category === 'Life'
+      ? 'badge badge-life'
+      : 'badge';
+---
+
+<article class="card post-card reveal" data-category={post.data.category}>
+  <div class="post-meta">
+    <span class={badgeClass}>{post.data.category}</span>
+    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+  </div>
+
+  <h3 class="post-title">
+    <a href={`/reflections/${post.id}`}>{post.data.title}</a>
+  </h3>
+
+  <p class="post-excerpt">{post.data.description}</p>
+
+  <div class="post-footer">
+    <span>{readingTime} min read</span>
+    <a href={`/reflections/${post.id}`} class="post-read-more" aria-label={`Read ${post.data.title}`}>
+      Read reflection
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</article>

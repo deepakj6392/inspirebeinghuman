@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="container">
+    <div class="newsletter-box reveal">
+      <span class="eyebrow">A quiet letter</span>
+      <h2 class="section-title" style="margin-top: 0.75rem;">
+        Stay Close to the <span class="gradient-text">Inner Journey</span>
+      </h2>
+      <p class="section-lead" style="margin-inline: auto; max-width: 540px;">
+        Receive occasional reflections on consciousness, awareness, and living freely
+        beyond borrowed beliefs. No noise — just clarity when it matters.
+      </p>
+
+      <form class="newsletter-form" id="newsletter-form" novalidate>
+        <label for="newsletter-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+          Email address
+        </label>
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="Your email address"
+          class="newsletter-input"
+        />
+        <button type="submit" class="btn btn-primary">Begin Receiving</button>
+      </form>
+      <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
+  const input = document.getElementById('newsletter-email') as HTMLInputElement | null;
+  const status = document.getElementById('newsletter-status');
+
+  if (form && input && status) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = 'Please enter a valid email address.';
+        status.style.color = '#fda4c8';
+        return;
+      }
+      status.textContent = 'Thank you for stepping into the journey. We will connect with quiet reflections soon. 🌱';
+      status.style.color = '#fde6be';
+      form.reset();
+    });
+  }
+</script>
