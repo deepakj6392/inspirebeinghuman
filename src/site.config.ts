@@ -21,6 +21,7 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
+  { href: '/blogs', label: 'Blogs' },
   { href: '/reflections', label: 'Reflections' },
   { href: '/philosophy', label: 'Philosophy' },
   { href: '/about', label: 'About' },
